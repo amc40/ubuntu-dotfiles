@@ -21,7 +21,8 @@ In CI, install `uv` with the `astral-sh/setup-uv` action, pinned to a commit.
 
 Use Renovate (the Mend-hosted GitHub app), configured in `renovate.json5`, not
 Dependabot. Minor and patch updates merge themselves once every check passes.
-Major updates, and updates to a dependency still below 1.0, wait for review.
+Major updates, and updates to a dependency still below 1.0, wait for review;
+review them with the `dependency-upgrade-review` skill.
 
 When adding Renovate to a repo, moving one off Dependabot or changing its
 config, read [references/renovate.md](references/renovate.md).
