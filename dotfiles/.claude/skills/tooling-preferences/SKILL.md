@@ -1,6 +1,6 @@
 ---
 name: tooling-preferences
-description: The owner's chosen tools for package management, running scripts and one-off CLIs, and handling data formats. Use before picking, installing or invoking a tool, adding a dependency manager or CI install step, or writing a command that parses or edits JSON or YAML. Not for which quality gates a repository should have (use repo-scaffolding) or how code is structured (use code-patterns).
+description: The owner's chosen tools for package management, dependency updates, running scripts and one-off CLIs, and handling data formats. Use before picking, installing or invoking a tool, adding a dependency manager, dependency-update bot or CI install step, or writing a command that parses or edits JSON or YAML. Not for which quality gates a repository should have (use repo-scaffolding) or how code is structured (use code-patterns).
 ---
 
 # Tooling preferences
@@ -16,6 +16,15 @@ one-off tool, run it with `uvx <tool>@<version>` rather than installing it, and
 pin the version. Do not use `pip`, `pipx`, `poetry` or hand-made virtualenvs.
 
 In CI, install `uv` with the `astral-sh/setup-uv` action, pinned to a commit.
+
+## Dependency updates
+
+Use Renovate (the Mend-hosted GitHub app), configured in `renovate.json5`, not
+Dependabot. Minor and patch updates merge themselves once every check passes.
+Major updates, and updates to a dependency still below 1.0, wait for review.
+
+When adding Renovate to a repo, moving one off Dependabot or changing its
+config, read [references/renovate.md](references/renovate.md).
 
 ## Data formats
 
