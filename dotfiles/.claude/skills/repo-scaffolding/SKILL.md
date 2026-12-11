@@ -73,7 +73,8 @@ devcontainer is a missing gate.
   and on a daily schedule. One aggregate job depends on all the others and is
   the only required check, so adding a job never means editing branch rules.
 - **Pin everything:** dependencies, tools, CI actions (by commit hash) and
-  hook versions, with automated updates.
+  hook versions, with automated updates from the tool the
+  `tooling-preferences` skill names.
 - Gates are on from the first commit, which must pass them.
 
 ## Existing repos
