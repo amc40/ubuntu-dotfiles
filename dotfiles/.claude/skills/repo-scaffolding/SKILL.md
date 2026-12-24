@@ -1,6 +1,6 @@
 ---
 name: repo-scaffolding
-description: Set up a new repository, or audit and harden an existing one, around the owner's preference for as many automated quality gates as practical - strict typing, language and framework linting, formatting, enforced architecture (DDD), security checks, and layered test coverage. Use when asked to scaffold, bootstrap or initialise a repo or project, add tooling or CI to one, or check which quality gates are missing.
+description: Set up a new repository, or audit and harden an existing one, around the owner's preference for as many automated quality gates as practical - strict typing, language and framework linting, formatting, enforced architecture (DDD), security checks, and layered test coverage. Use when asked to scaffold, bootstrap or initialise a repo or project, add tooling or CI to one, check which quality gates are missing, or decide whether a repo should be public.
 ---
 
 # Repo scaffolding preferences
@@ -64,6 +64,32 @@ this repo's own `ubuntu-dotfiles` devcontainer feature so the owner's shell and
 agent configuration come with it. When auditing an existing repo, a missing
 devcontainer is a missing gate.
 
+## Visibility and personal values
+
+- **Public by default.** Make a repository public unless there is a good
+  reason not to: it describes the owner's infrastructure or home network,
+  automates their accounts, or its history holds something that cannot be
+  published. GitHub's hosted runners are free on public repositories, so CI
+  minutes are not a reason to keep one private. When the reason is unclear,
+  ask; record a private repository's reason in its `README.md`.
+- **Scan the whole history before an existing repository goes public**, not
+  just the current tree: secrets, the owner's domains and hostnames, and
+  personal data. Deleting something later does not unpublish it, and a secret
+  ever committed is revoked, not just removed.
+- **Personal or revealing values are GitHub Actions secrets**, never code and
+  never variables, even when they are not credentials: a location, an account
+  ID, a hostname. Secrets are masked in logs, cannot be read back, and are not
+  passed to workflows from forks; variables are printed in plain text, and a
+  public repository's logs are public. Masking matches only the exact value,
+  so never print one encoded, split or otherwise transformed, and keep it out
+  of built or deployed output. List each secret and what it holds, without
+  the value, in the `README.md`, since a secret cannot be read back.
+  Variables are only for configuration that would be fine in the code.
+- **Public repositories use only GitHub-hosted runners**, never a
+  self-hosted one: anyone can open a pull request on a public repository, and
+  its jobs would run on the owner's machine. Require approval for workflows
+  from outside contributors (*Settings > Actions > General*).
+
 ## Wiring
 
 - **One command runs every gate** (`make check` or the stack's equivalent), and
@@ -98,5 +124,6 @@ why, and unused suppressions fail the build.
 ## Done
 
 The one command passes from a fresh clone inside the devcontainer, CI is green including the aggregate
-job, every gate has been shown to fail on a violation, and `AGENTS.md` tells the
+job, every gate has been shown to fail on a violation, the repository is public
+unless its `README.md` says why not, and `AGENTS.md` tells the
 next contributor, human or agent, every command and rule they need.
